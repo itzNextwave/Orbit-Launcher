@@ -107,6 +107,7 @@ public class MainActivity extends Activity {
     private FrameLayout root;
     private View wifi;                     // WLAN oben rechts
     private WifiIcon wifiIcon;
+    private StorageIcon storageIcon;       // Speicher als SD-Karte, ganz links in der Gruppe
     private RemoteBatteryIcon batteryIcon;   // Akku der Fernbedienung, links vom WLAN
     private final android.os.Handler batteryHandler = new android.os.Handler(
             android.os.Looper.getMainLooper());
@@ -200,10 +201,17 @@ public class MainActivity extends Activity {
         home.addView(wifi, wifiParams);
         batteryIcon = new RemoteBatteryIcon(this);
         batteryIcon.setPercent(-1); // immer sichtbar; "?" solange Android keinen Stand meldet
+        // Von rechts nach links: WLAN, Fernbedienung, Speicher; alle auf einer Mittellinie.
         FrameLayout.LayoutParams batteryParams = new FrameLayout.LayoutParams(
-                dp(20), dp(32), Gravity.TOP | Gravity.END);
-        batteryParams.setMargins(0, dp(38), dp(SIDE_DP + 6 + 48 + 2), 0);
+                dp(23), dp(36), Gravity.TOP | Gravity.END);
+        batteryParams.setMargins(0, dp(36), dp(SIDE_DP + 6 + 52), 0);
         home.addView(batteryIcon, batteryParams);
+        storageIcon = new StorageIcon(this);
+        FrameLayout.LayoutParams storageParams = new FrameLayout.LayoutParams(
+                dp(27), dp(36), Gravity.TOP | Gravity.END);
+        storageParams.setMargins(0, dp(36), dp(SIDE_DP + 6 + 52 + 23 + 16), 0);
+        home.addView(storageIcon, storageParams);
+        refreshStorage();
         root.addView(home);
 
         // Nach dem Ausschalten (und beim allerersten Start) fragen, wer schaut.
@@ -321,7 +329,23 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** Belegten Speicher lesen; geht ohne Berechtigung und kostet fast nichts. */
+    private void refreshStorage() {
+        try {
+            android.os.StatFs stat = new android.os.StatFs(
+                    android.os.Environment.getDataDirectory().getPath());
+            long total = stat.getTotalBytes();
+            if (total > 0) {
+                storageIcon.setPercent(Math.round(
+                        (total - stat.getAvailableBytes()) * 100f / total));
+            }
+        } catch (RuntimeException e) {
+            // Stand unbekannt: die Karte bleibt leer
+        }
+    }
+
     private void refreshRemoteBattery() {
+        refreshStorage();
         int percent = RemoteBattery.read();
         batteryIcon.setPercent(percent);
     }
@@ -1072,6 +1096,7 @@ public class MainActivity extends Activity {
         profileRow.setAlpha(1 - t);
         wifi.setAlpha(1 - t);
         batteryIcon.setAlpha(1 - t);
+        storageIcon.setAlpha(1 - t);
         for (int i = 1; i < rows.getChildCount(); i++) {
             rows.getChildAt(i).setAlpha(t);
         }

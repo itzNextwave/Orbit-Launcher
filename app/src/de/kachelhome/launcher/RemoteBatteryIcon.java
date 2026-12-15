@@ -77,8 +77,8 @@ final class RemoteBatteryIcon extends View {
             paint.setColor(Color.WHITE);
             paint.setTextAlign(Paint.Align.CENTER);
             paint.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
-            paint.setTextSize(11f * u);
-            canvas.drawText("?", 10f * u, 24f * u, paint);
+            paint.setTextSize(15f * u);
+            canvas.drawText("?", 10f * u, 27.4f * u, paint);
             return;
         }
         paint.setColor(dot);
