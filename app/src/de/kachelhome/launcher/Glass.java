@@ -38,6 +38,8 @@ class Glass extends LinearLayout {
     private final int[] position = new int[2];
     private final float radius;
     private final float density;
+    private float surface = 1f; // Deckkraft der Flaeche; Kinder bleiben unberuehrt
+    private android.animation.ValueAnimator surfaceAnim;
 
     /** Weichgezeichnete Fassung des gewaehlten Hintergrunds fuer alle Glasflaechen. */
     static void use(Context context, int blurredRes) {
@@ -81,12 +83,32 @@ class Glass extends LinearLayout {
         lens.setStrokeWidth(Math.min(radius * 0.6f, 9 * density));
     }
 
+    /** Blendet nur die Glasflaeche (samt Schatten) weich ein oder aus, nicht ihren Inhalt. */
+    void fadeSurface(float target) {
+        if (surfaceAnim != null) {
+            surfaceAnim.cancel();
+        }
+        surfaceAnim = android.animation.ValueAnimator.ofFloat(surface, target);
+        surfaceAnim.setDuration(180);
+        surfaceAnim.addUpdateListener(animation -> {
+            surface = (float) animation.getAnimatedValue();
+            setOutlineAmbientShadowColor(android.graphics.Color.argb((int) (255 * surface), 0, 0, 0));
+            setOutlineSpotShadowColor(android.graphics.Color.argb((int) (255 * surface), 0, 0, 0));
+            invalidate();
+        });
+        surfaceAnim.start();
+    }
+
     @Override
     protected void onDraw(Canvas canvas) {
-        if (blurred == null) {
+        if (blurred == null || surface <= 0.01f) {
             return;
         }
         int w = getWidth(), h = getHeight();
+        int saved = -1;
+        if (surface < 1f) {
+            saved = canvas.saveLayerAlpha(0, 0, w, h, (int) (255 * surface));
+        }
         bounds.set(0, 0, w, h);
         getLocationInWindow(position);
         if (shown != blurred) {
@@ -117,5 +139,8 @@ class Glass extends LinearLayout {
         rim.set(bounds);
         rim.inset(line, line);
         canvas.drawRoundRect(rim, radius, radius, edge);
+        if (saved >= 0) {
+            canvas.restoreToCount(saved);
+        }
     }
 }

@@ -77,13 +77,6 @@ class Overlays {
         return open != null;
     }
 
-    /** Wird mit true gerufen, wenn ein Seitenmenue aufgeht, und mit false, wenn alles zu ist. */
-    private java.util.function.Consumer<Boolean> openListener;
-
-    void onOpenChanged(java.util.function.Consumer<Boolean> listener) {
-        openListener = listener;
-    }
-
     /** Liegt die Ansicht im gerade offenen Menue? */
     boolean contains(View view) {
         for (View v = view; v != null; v = v.getParent() instanceof View ? (View) v.getParent() : null) {
@@ -109,9 +102,6 @@ class Overlays {
         // Erst im naechsten Durchlauf ausblenden: folgt gleich ein Seitenmenue, wird nur getauscht.
         leaving.add(old);
         root.post(() -> {
-            if (open == null && openListener != null) {
-                openListener.accept(false);
-            }
             if (leaving.remove(old)) {
                 fadeOut(old);
             }
@@ -529,9 +519,6 @@ class Overlays {
         }
         if (first != null) {
             first.requestFocus();
-        }
-        if (openListener != null) {
-            openListener.accept(true);
         }
     }
 
