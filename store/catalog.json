@@ -2,18 +2,6 @@
   "schema": 1,
   "apps": [
     {
-      "id": "orbit",
-      "package": "de.kachelhome.launcher",
-      "name": "Orbit Launcher",
-      "description": "Der Orbit Launcher mit eingebautem Store. Ein Update ersetzt die installierte Version.",
-      "versionName": "1.2",
-      "versionCode": 102,
-      "size": 2450828,
-      "sha256": "935af934c2f62729568070b2229527d8e0e2ab72f1a1ce3e54b864b8ccd12741",
-      "apk": "apks/orbit-1.2.apk",
-      "banner": "banners/orbit.png"
-    },
-    {
       "id": "snake",
       "package": "de.kachelhome.snake",
       "name": "Snake",
@@ -21,9 +9,21 @@
       "versionName": "1.0",
       "versionCode": 1,
       "size": 21053,
-      "sha256": "eb37f2ebc306b07aed975d831c38ed922849edc9105001621f988af570e3be0f",
+      "sha256": "e3e0b1bb5a077e982ef11eee4c9556e69862b901ccddc9122bf1df38df857f95",
       "apk": "apks/snake-1.0.apk",
       "banner": "banners/snake.png"
     }
-  ]
+  ],
+  "launcher": {
+    "id": "orbit",
+    "package": "de.kachelhome.launcher",
+    "name": "Orbit Launcher",
+    "description": "Der Orbit Launcher. Das Update ersetzt die installierte Version.",
+    "versionName": "1.3",
+    "versionCode": 103,
+    "size": 2454924,
+    "sha256": "bcfa8d37ca394e6c7821b8355ec6106d69e1f2b75b1bebef36682b2074e71c4e",
+    "apk": "apks/orbit-1.3.apk",
+    "banner": "banners/orbit.png"
+  }
 }

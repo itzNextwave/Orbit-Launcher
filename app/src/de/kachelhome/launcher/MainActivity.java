@@ -112,6 +112,7 @@ public class MainActivity extends Activity {
     private View launched;
     private boolean askProfile;            // nach dem Ausschalten fragen, wer schaut
     private Sounds sounds;
+    private OrbitUpdater updater;
     private int unlocked = -1;             // Profil, dessen PIN seit dem Ausschalten schon stimmte
     private int failedPins;                // falsche Eingaben hintereinander
     private long lockedUntil;              // bis dahin keine neue Eingabe
@@ -205,6 +206,7 @@ public class MainActivity extends Activity {
 
         // Menuetoene: Weiterbewegen innerhalb eines offenen Menues.
         sounds = new Sounds(this);
+        updater = new OrbitUpdater(this);
         sounds.enabled = profiles.sounds();
         root.getViewTreeObserver().addOnGlobalFocusChangeListener((oldFocus, newFocus) -> {
             if (oldFocus != null && newFocus != null && overlays.contains(oldFocus)
@@ -622,12 +624,6 @@ public class MainActivity extends Activity {
         showChooser(profiles.hasPin(profiles.current()));
     }
 
-    /** Update-Knopf in den Orbit-Einstellungen: der Store, mit Orbits eigenem Update vorn. */
-    private void openOrbitUpdate() {
-        startActivity(new Intent(this, StoreActivity.class)
-                .putExtra(StoreActivity.EXTRA_UPDATE, true));
-    }
-
     /** Der Store ist Teil von Orbit und zeigt Updates zuerst. */
     private void openOrbitStore() {
         startActivity(new Intent(this, StoreActivity.class));
@@ -652,8 +648,12 @@ public class MainActivity extends Activity {
                 () -> showLanguageMenu(L.english ? 1 : 0)).value(L.english ? "English" : "Deutsch"));
         items.add(Overlays.Item.section(L.t("Alle Profile", "All profiles")
                 + "  ·  Orbit " + versionName()));
-        items.add(Overlays.Item.row(L.t("Update", "Update"), R.drawable.ic_download,
-                this::openOrbitUpdate));
+        // Aktualisiert Orbit direkt hier: kein eigener Bildschirm, der Zustand steht in der Zeile.
+        Overlays.Item update = Overlays.Item.row(L.t("Update", "Update"), R.drawable.ic_download,
+                updater::press).keep().value(updater.label());
+        updater.bind(update);
+        updater.check(false);
+        items.add(update);
         items.add(Overlays.Item.row(L.t("Home-Taste", "Home key"), R.drawable.ic_home,
                 () -> showHomeKeyMenu(homeKeyOn())).value(onOff(homeKeyOn())));
         items.add(Overlays.Item.row(L.t("Wer schaut?", "Who's watching?"), R.drawable.ic_profile,
@@ -670,6 +670,9 @@ public class MainActivity extends Activity {
                 }).toggle(sound));
         overlays.sidebar(L.t("Orbit-Einstellungen", "Orbit settings"), null, items, selected,
                 () -> profile.requestFocus());
+        if (updater.detail() != null) {
+            overlays.note(updater.detail());
+        }
         overlays.onBack(() -> showSidebar(3));
     }
 
@@ -1060,6 +1063,7 @@ public class MainActivity extends Activity {
         unregisterReceiver(packageRemoved);
         unregisterReceiver(screenChanged);
         sounds.release();
+        updater.release();
         super.onDestroy();
     }
 

@@ -37,9 +37,6 @@ public class StoreActivity extends Activity {
     private static final int GROUND = 0xFF141418;
     private static final int GREEN = 0xFF30D158;
 
-    /** Mit true gestartet: der Store zeigt zuerst auf Orbits eigenes Update. */
-    static final String EXTRA_UPDATE = "update";
-
     private enum Kind { UPDATE, INSTALL, OPEN, CURRENT }
 
     private final boolean german = "de".equals(Locale.getDefault().getLanguage());
@@ -145,7 +142,7 @@ public class StoreActivity extends Activity {
         rows.clear();
         network.execute(() -> {
             try {
-                List<AppEntry> apps = Net.catalog();
+                List<AppEntry> apps = Net.catalog().apps;
                 main.post(() -> show(apps));
             } catch (Exception e) {
                 main.post(() -> failed(e));
@@ -195,18 +192,8 @@ public class StoreActivity extends Activity {
                 ? (german ? updates + (updates == 1 ? " Update verfügbar" : " Updates verfügbar")
                 : updates + (updates == 1 ? " update available" : " updates available"))
                 : (german ? "Alles aktuell. Neue Apps findest du hier." : "Everything is up to date."));
-        Row target = rows.isEmpty() ? null : rows.get(0);
-        if (getIntent().getBooleanExtra(EXTRA_UPDATE, false)) {
-            // Vom Update-Knopf in Orbit: gleich auf Orbits eigenes Update zeigen, falls es eins gibt.
-            for (Row row : rows) {
-                if (row.app.pkg.equals(getPackageName()) && kind(row.app) == Kind.UPDATE) {
-                    target = row;
-                    break;
-                }
-            }
-        }
-        if (target != null) {
-            target.view.requestFocus();
+        if (!rows.isEmpty()) {
+            rows.get(0).view.requestFocus();
         }
     }
 

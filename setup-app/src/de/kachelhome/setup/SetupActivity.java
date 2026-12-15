@@ -37,9 +37,6 @@ public class SetupActivity extends Activity {
     private static final int GROUND = 0xFF141418;
     private static final int GREEN = 0xFF30D158;
 
-    /** Mit true gestartet: der Store zeigt zuerst auf Orbits eigenes Update. */
-    static final String EXTRA_UPDATE = "update";
-
     private enum Kind { UPDATE, INSTALL, OPEN, CURRENT }
 
     private final boolean german = "de".equals(Locale.getDefault().getLanguage());
@@ -137,7 +134,12 @@ public class SetupActivity extends Activity {
         rows.clear();
         network.execute(() -> {
             try {
-                List<AppEntry> apps = Net.catalog();
+                // Das Setup zeigt nur den Launcher selbst.
+                AppEntry launcher = Net.catalog().launcher;
+                List<AppEntry> apps = new ArrayList<>();
+                if (launcher != null) {
+                    apps.add(launcher);
+                }
                 main.post(() -> show(apps));
             } catch (Exception e) {
                 main.post(() -> failed(e));
@@ -170,9 +172,7 @@ public class SetupActivity extends Activity {
         list.removeAllViews();
         rows.clear();
         for (AppEntry app : apps) {
-            if ("orbit".equals(app.id)) { // das Setup installiert nur den Launcher selbst
-                rows.add(new Row(app));
-            }
+            rows.add(new Row(app));
         }
         // Updates zuerst, dann neue Apps, dann bereits aktuelle.
         rows.sort((a, b) -> Integer.compare(rank(a), rank(b)));
@@ -189,18 +189,8 @@ public class SetupActivity extends Activity {
                 ? (german ? updates + (updates == 1 ? " Update verfügbar" : " Updates verfügbar")
                 : updates + (updates == 1 ? " update available" : " updates available"))
                 : (german ? "Alles aktuell. Neue Apps findest du hier." : "Everything is up to date."));
-        Row target = rows.isEmpty() ? null : rows.get(0);
-        if (getIntent().getBooleanExtra(EXTRA_UPDATE, false)) {
-            // Vom Update-Knopf in Orbit: gleich auf Orbits eigenes Update zeigen, falls es eins gibt.
-            for (Row row : rows) {
-                if (row.app.pkg.equals(getPackageName()) && kind(row.app) == Kind.UPDATE) {
-                    target = row;
-                    break;
-                }
-            }
-        }
-        if (target != null) {
-            target.view.requestFocus();
+        if (!rows.isEmpty()) {
+            rows.get(0).view.requestFocus();
         }
     }
 

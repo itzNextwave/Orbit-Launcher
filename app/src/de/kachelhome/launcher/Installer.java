@@ -72,7 +72,10 @@ final class Installer {
                 }
                 session.fsync(out);
             }
-            Intent result = new Intent(ACTION).setPackage(context.getPackageName());
+            // Ausdruecklich an den Empfaenger gerichtet. Nur mit Aktion und Paket haette Android
+            // die Rueckmeldung nirgends abgeliefert, weil der Empfaenger keinen intent-filter hat;
+            // dann kaeme nie der Dialog "Installieren?".
+            Intent result = new Intent(context, InstallReceiver.class).setAction(ACTION);
             PendingIntent pending = PendingIntent.getBroadcast(context, id, result,
                     PendingIntent.FLAG_MUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
             session.commit(pending.getIntentSender());

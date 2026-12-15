@@ -1,6 +1,6 @@
 # Orbit Launcher
 
-Ein eigener, schlanker Launcher für **Android TV / Google TV** (gebaut und getestet auf dem Chromecast mit Google TV 4K), mit Glas-Optik, Profilen, Menütönen und einem eingebauten Store für Updates. Ohne Werbung, ohne Konto, ohne Bezahlfunktionen. Der Look ist selbst gezeichnet; es werden keine Apple-Grafiken oder -Schriften verwendet.
+Ein eigener, schlanker Launcher für **Android TV / Google TV** (gebaut und getestet auf dem Chromecast mit Google TV 4K), mit Glas-Optik, Profilen, Menütönen einem eingebauten Store für weitere Apps und einem Update-Knopf. Ohne Werbung, ohne Konto, ohne Bezahlfunktionen. Der Look ist selbst gezeichnet; es werden keine Apple-Grafiken oder -Schriften verwendet.
 
 Paketname: `de.kachelhome.launcher`
 
@@ -11,7 +11,7 @@ Paketname: `de.kachelhome.launcher`
 2. **Orbit Setup** öffnen. Beim ersten Mal erlaubt Android das Installieren von Apps nur nach Freigabe:
    *Einstellungen → Apps → Spezieller App-Zugriff → Unbekannte Apps installieren → Orbit Setup*.
 3. Im Setup bei **Orbit Launcher** auf *Installieren* drücken und Androids Rückfrage bestätigen.
-4. Danach kannst du das Setup deinstallieren. Updates und Snake holst du dir im Launcher über **Orbit Store** in der Seitenleiste.
+4. Danach kannst du das Setup deinstallieren. Updates von Orbit holst du dir in den Orbit-Einstellungen mit **Update**, Snake und weitere Apps über **Orbit Store** in der Seitenleiste.
 
 ### Home-Taste auf Orbit umstellen (optional)
 
@@ -26,8 +26,8 @@ Ausschalten geht jederzeit direkt in Orbit.
 - **Abmelden** (Orbit-Einstellungen): öffnet die Vollbild-Profilauswahl, bei Profilen mit PIN ohne Umweg am Sperrbildschirm vorbei
 - „Wer schaut?“-Auswahl nach dem Ausschalten des Fernsehers
 - 15 Hintergründe, 10 Profilbilder, WLAN-Anzeige, Menütöne, Deutsch und Englisch
-- **Orbit Store**: lädt Apps und Updates aus diesem Repository (`store/`)
-- **Update-Knopf** in den Orbit-Einstellungen (über „Home-Taste“): öffnet den Store beim Orbit-Update
+- **Orbit Store**: lädt weitere Apps (zum Beispiel Snake) aus diesem Repository (`store/`)
+- **Update-Knopf** in den Orbit-Einstellungen (über „Home-Taste“): sieht nach, lädt und installiert Orbit-Updates direkt in der Zeile, ohne eigenen Bildschirm. Orbit steht dafür getrennt als `launcher` im Katalog und nicht in der Store-Liste
 - **Snake**: ein kleines Spiel ohne Berechtigungen (`de.kachelhome.snake`)
 
 ## Berechtigungen und Sicherheit

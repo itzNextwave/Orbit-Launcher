@@ -294,6 +294,8 @@ class Overlays {
         final boolean section;
         String value;
         Boolean on;
+        boolean keep;        // true: ein Druck auf OK laesst das Menue offen
+        TextView valueView;  // gesetzt, sobald die Zeile gebaut ist
 
         private Item(String label, int icon, Runnable action, boolean section) {
             this.label = label;
@@ -313,6 +315,20 @@ class Overlays {
         Item value(String value) {
             this.value = value;
             return this;
+        }
+
+        /** Laesst das Menue beim Druck auf OK offen; der Eintrag zeigt dann seinen Zustand live. */
+        Item keep() {
+            this.keep = true;
+            return this;
+        }
+
+        /** Aendert den angezeigten Wert, auch wenn die Zeile schon sichtbar ist. */
+        void setValue(String value) {
+            this.value = value;
+            if (valueView != null) {
+                valueView.setText(value);
+            }
         }
 
         Item toggle(boolean on) {
@@ -443,6 +459,10 @@ class Overlays {
                 });
             } else {
                 row.setOnClickListener(view -> {
+                    if (item.keep) {
+                        item.action.run();
+                        return;
+                    }
                     onClose = null;
                     close();
                     item.action.run();
@@ -657,6 +677,7 @@ class Overlays {
             value.setSingleLine(true);
             value.setPadding(dp(8), 0, 0, 0);
             row.addView(value);
+            item.valueView = value;
         }
         OnOff knob = null;
         if (item.on != null) {
