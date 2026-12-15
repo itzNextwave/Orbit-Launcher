@@ -209,6 +209,7 @@ public class MainActivity extends Activity {
         pillParams.setMargins(0, dp(22), dp(SIDE_DP + 6 - 14), 0);
         home.addView(statusPill, pillParams);
         wifi = createWifi();
+        wifi.setElevation(dp(11)); // ueber der Glasflaeche (Elevation 10dp)
         FrameLayout.LayoutParams wifiParams = new FrameLayout.LayoutParams(
                 dp(48), dp(48), Gravity.TOP | Gravity.END);
         wifiParams.setMargins(0, dp(30), dp(SIDE_DP + 6 + 68), 0); // links von Fernbedienung und SD-Karte
@@ -219,11 +220,13 @@ public class MainActivity extends Activity {
         FrameLayout.LayoutParams batteryParams = new FrameLayout.LayoutParams(
                 dp(23), dp(36), Gravity.TOP | Gravity.END);
         batteryParams.setMargins(0, dp(36), dp(SIDE_DP + 6 + 41), 0);
+        batteryIcon.setElevation(dp(11));
         home.addView(batteryIcon, batteryParams);
         storageIcon = new StorageIcon(this);
         FrameLayout.LayoutParams storageParams = new FrameLayout.LayoutParams(
                 dp(27), dp(36), Gravity.TOP | Gravity.END);
         storageParams.setMargins(0, dp(36), dp(SIDE_DP + 6), 0);
+        storageIcon.setElevation(dp(11));
         home.addView(storageIcon, storageParams);
         refreshStorage();
         root.addView(home);

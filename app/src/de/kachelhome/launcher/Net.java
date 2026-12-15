@@ -129,7 +129,10 @@ final class Net {
         if (!safe(path)) {
             throw new IOException("Ungueltiger Pfad");
         }
-        URL url = new URL(Config.BASE + path);
+        // Der Katalog bekommt einen Minuten-Zaehler, damit GitHubs Zwischenspeicher
+        // (rund 5 Minuten) neue Versionen nicht verzoegert.
+        String fresh = "catalog.json".equals(path) ? "?t=" + System.currentTimeMillis() / 60000 : "";
+        URL url = new URL(Config.BASE + path + fresh);
         HttpURLConnection connection = (HttpURLConnection) url.openConnection();
         connection.setConnectTimeout(10000);
         connection.setReadTimeout(20000);
