@@ -212,7 +212,7 @@ class Overlays {
     void pictures(int current, IntConsumer choose, Runnable cancelled) {
         FrameLayout layer = show(0xB0000000, cancelled);
 
-        Glass card = new Glass(context, 28, 0xB31C1E26);
+        Glass card = new Glass(context, 28, 0x24FFFFFF);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setGravity(Gravity.CENTER_HORIZONTAL);
         card.setClipChildren(false);
@@ -356,7 +356,7 @@ class Overlays {
         FrameLayout layer = show(0x59000000, cancelled, true);
         boolean stay = continuing;
 
-        Glass panel = new Glass(context, 30, 0xA6101114);
+        Glass panel = new Glass(context, 30, 0x24FFFFFF);
         panel.setOrientation(LinearLayout.VERTICAL);
         panel.setPadding(dp(10), dp(18), dp(10), dp(18));
 
@@ -552,7 +552,7 @@ class Overlays {
             IntConsumer choose, IntConsumer edit, Runnable add, Runnable cancelled) {
         FrameLayout layer = show(0xB0000000, cancelled);
 
-        Glass card = new Glass(context, 28, 0xB31C1E26);
+        Glass card = new Glass(context, 28, 0x24FFFFFF);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setClipChildren(false);
         card.setClipToPadding(false);
@@ -876,7 +876,7 @@ class Overlays {
         copyParams.topMargin = position[1];
         layer.addView(copy, copyParams);
 
-        Glass card = new Glass(context, 22, 0xB81C1E26);
+        Glass card = new Glass(context, 22, 0x24FFFFFF);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(dp(8), dp(8), dp(8), dp(8));
         TextView title = text(tiles.name(pkg), 12, 0x8CFFFFFF, true);
@@ -934,7 +934,7 @@ class Overlays {
             Consumer<String> save, Runnable cancelled) {
         FrameLayout layer = show(0xB0000000, cancelled);
 
-        Glass card = new Glass(context, 26, 0xB81C1E26);
+        Glass card = new Glass(context, 26, 0x24FFFFFF);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(dp(14), dp(16), dp(14), dp(14));
         TextView title = bold(text(heading, 20, Color.WHITE, true));

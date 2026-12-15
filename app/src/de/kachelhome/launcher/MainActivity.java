@@ -195,7 +195,7 @@ public class MainActivity extends Activity {
         profile = createProfile();
         // Dauerhafte Glasflaechen im Stil der Menues: eine hinter Bild und Uhrzeit,
         // eine hinter den drei Symbolen (vorab weichgezeichnet, zur Laufzeit kein Blur).
-        Glass profilePill = new Glass(this, 32, 0xA6101114);
+        Glass profilePill = new Glass(this, 28, 0x24FFFFFF);
         profilePill.setGravity(Gravity.CENTER_VERTICAL);
         profilePill.setClipChildren(false);
         profilePill.setClipToPadding(false);
@@ -204,7 +204,7 @@ public class MainActivity extends Activity {
         profileRow = profilePill;
         profileParams.setMargins(dp(SIDE_DP + 6 - 8), dp(22), 0, 0);
         home.addView(profileRow, profileParams);
-        statusPill = new Glass(this, 32, 0xA6101114);
+        statusPill = new Glass(this, 28, 0x24FFFFFF);
         FrameLayout.LayoutParams pillParams = new FrameLayout.LayoutParams(
                 dp(132), dp(64), Gravity.TOP | Gravity.END);
         pillParams.setMargins(0, dp(22), dp(SIDE_DP + 6 - 14), 0);
@@ -1123,7 +1123,7 @@ public class MainActivity extends Activity {
     }
 
     private View createHint() {
-        Glass pill = new Glass(this, 22, 0x66141828);
+        Glass pill = new Glass(this, 22, 0x24FFFFFF);
         pill.setPadding(dp(22), dp(11), dp(22), dp(11));
         TextView text = new TextView(this);
         text.setText(moveHint());
