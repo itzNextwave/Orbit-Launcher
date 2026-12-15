@@ -109,6 +109,7 @@ public class MainActivity extends Activity {
     private WifiIcon wifiIcon;
     private StorageIcon storageIcon;       // Speicher als SD-Karte, ganz rechts in der Gruppe
     private RemoteBatteryIcon batteryIcon;   // Akku der Fernbedienung, links vom WLAN
+    private View statusPill;                 // Glas-Kapsel hinter den drei Symbolen
     private final android.os.Handler batteryHandler = new android.os.Handler(
             android.os.Looper.getMainLooper());
     private android.hardware.input.InputManager.InputDeviceListener batteryListener;
@@ -194,6 +195,18 @@ public class MainActivity extends Activity {
         profile = createProfile();
         profileRow = createProfileRow();
         home.addView(profileRow, profileParams);
+        // Abgerundete Glas-Kapsel nur um die drei Symbole (ohne echte Unschaerfe, spart Leistung).
+        statusPill = new View(this);
+        android.graphics.drawable.GradientDrawable pill = new android.graphics.drawable.GradientDrawable(
+                android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[]{0x33FFFFFF, 0x1AFFFFFF});
+        pill.setCornerRadius(dp(32));
+        pill.setStroke(dp(1), 0x33FFFFFF);
+        statusPill.setBackground(pill);
+        FrameLayout.LayoutParams pillParams = new FrameLayout.LayoutParams(
+                dp(144), dp(64), Gravity.TOP | Gravity.END);
+        pillParams.setMargins(0, dp(22), dp(SIDE_DP + 6 - 14), 0);
+        home.addView(statusPill, pillParams);
         wifi = createWifi();
         FrameLayout.LayoutParams wifiParams = new FrameLayout.LayoutParams(
                 dp(48), dp(48), Gravity.TOP | Gravity.END);
@@ -1097,6 +1110,7 @@ public class MainActivity extends Activity {
         wifi.setAlpha(1 - t);
         batteryIcon.setAlpha(1 - t);
         storageIcon.setAlpha(1 - t);
+        statusPill.setAlpha(1 - t);
         for (int i = 1; i < rows.getChildCount(); i++) {
             rows.getChildAt(i).setAlpha(t);
         }
