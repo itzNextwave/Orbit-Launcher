@@ -284,8 +284,8 @@ public class MainActivity extends Activity {
             }
             view.setBackground(circle);
             wifiIcon.setColor(focused ? 0xFF111216 : Color.WHITE);
-            view.animate().scaleX(focused ? 1.25f : 1f).scaleY(focused ? 1.25f : 1f)
-                    .translationZ(focused ? dp(12) : 0).setDuration(180)
+            // Keine Vergroesserung: Zeichen und Kreis behalten ihre Groesse, nur der Schatten hebt ab.
+            view.animate().translationZ(focused ? dp(12) : 0).setDuration(180)
                     .setInterpolator(new DecelerateInterpolator()).start();
         });
         button.setOnKeyListener((view, code, event) -> {
