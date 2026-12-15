@@ -1286,8 +1286,8 @@ public class MainActivity extends Activity {
         }
         if (shown.isEmpty()) {
             TextView empty = new TextView(this);
-            empty.setText(L.t("Keine Apps. Du findest sie unter Orbit-Einstellungen, Profil-Einstellungen, Apps verwalten.",
-                    "No apps. Add them under Orbit settings, Profile settings, Manage apps."));
+            empty.setText(L.t("Keine Apps. Du kannst sie unter Orbit-Einstellungen, Apps verwalten einblenden.",
+                    "No apps. You can show them under Orbit settings, Manage apps."));
             empty.setTextSize(15);
             empty.setTypeface(Overlays.weight(600));
             empty.setTextColor(0xB3FFFFFF);

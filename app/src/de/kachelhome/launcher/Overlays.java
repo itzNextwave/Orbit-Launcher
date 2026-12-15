@@ -419,7 +419,21 @@ class Overlays {
         list.setPadding(0, 0, 0, dp(6));
         body.addView(list, new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        panel.addView(body, new LinearLayout.LayoutParams(
+        // Kleiner Pfeil unten: zeigt, dass unterhalb noch Eintraege folgen.
+        FrameLayout bodyFrame = new FrameLayout(context);
+        bodyFrame.addView(body, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        View more = new MoreHint(context);
+        more.setAlpha(0f);
+        FrameLayout.LayoutParams moreParams = new FrameLayout.LayoutParams(dp(26), dp(14),
+                Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
+        moreParams.bottomMargin = dp(4);
+        bodyFrame.addView(more, moreParams);
+        Runnable syncMore = () -> more.animate()
+                .alpha(body.canScrollVertically(1) ? 0.75f : 0f).setDuration(160).start();
+        body.setOnScrollChangeListener((view, x, y, oldX, oldY) -> syncMore.run());
+        body.addOnLayoutChangeListener((view, l, t, r, b, ol, ot, or, ob) -> syncMore.run());
+        panel.addView(bodyFrame, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         this.list = list;
 
@@ -1432,6 +1446,31 @@ class Overlays {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         open = layer;
         return layer;
+    }
+
+    /** Kleiner Abwaerts-Pfeil, selbst gezeichnet. */
+    private static final class MoreHint extends View {
+        private final Paint line = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+        MoreHint(Context context) {
+            super(context);
+            line.setStyle(Paint.Style.STROKE);
+            line.setStrokeCap(Paint.Cap.ROUND);
+            line.setStrokeJoin(Paint.Join.ROUND);
+            line.setColor(0xFFFFFFFF);
+            line.setStrokeWidth(2f * context.getResources().getDisplayMetrics().density);
+            setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+        }
+
+        @Override
+        protected void onDraw(Canvas canvas) {
+            float w = getWidth(), h = getHeight(), pad = line.getStrokeWidth();
+            android.graphics.Path chevron = new android.graphics.Path();
+            chevron.moveTo(pad, pad);
+            chevron.lineTo(w / 2f, h - pad);
+            chevron.lineTo(w - pad, pad);
+            canvas.drawPath(chevron, line);
+        }
     }
 
     /** ScrollView mit hoechstens der angegebenen Hoehe. */
