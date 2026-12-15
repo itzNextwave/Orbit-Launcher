@@ -256,7 +256,8 @@ class Overlays {
             image.setOnFocusChangeListener((view, focused) -> {
                 view.setForeground(focused ? edge(2.5f, Color.WHITE) : edge(1, 0x66FFFFFF));
                 view.animate().scaleX(focused ? 1.12f : 1f).scaleY(focused ? 1.12f : 1f)
-                        .setDuration(180).start();
+                        .setDuration(180)
+                            .setInterpolator(new DecelerateInterpolator(1.6f)).start();
             });
             image.setOnClickListener(view -> {
                 onClose = null;
@@ -582,7 +583,8 @@ class Overlays {
             image.setOnFocusChangeListener((view, has) -> {
                 view.setForeground(has ? edge(2.5f, Color.WHITE) : edge(1, 0x66FFFFFF));
                 view.animate().scaleX(has ? 1.12f : 1f).scaleY(has ? 1.12f : 1f)
-                        .setDuration(180).start();
+                        .setDuration(180)
+                            .setInterpolator(new DecelerateInterpolator(1.6f)).start();
             });
             image.setOnClickListener(view -> {
                 onClose = null;
@@ -702,7 +704,8 @@ class Overlays {
             if (shownKnob != null) {
                 shownKnob.setFocused(focused);
             }
-            view.animate().translationZ(focused ? dp(8) : 0).setDuration(120).start();
+            view.animate().translationZ(focused ? dp(8) : 0).setDuration(120)
+                .setInterpolator(new DecelerateInterpolator(1.6f)).start();
         });
         return row;
     }
@@ -1068,9 +1071,11 @@ class Overlays {
 
             thumb.setOnFocusChangeListener((view, focused) -> {
                 view.setForeground(focused ? tiles.sheen(82) : null);
-                view.animate().translationZ(focused ? dp(14) : 0).setDuration(180).start();
+                view.animate().translationZ(focused ? dp(14) : 0).setDuration(180)
+                    .setInterpolator(new DecelerateInterpolator(1.6f)).start();
                 frame.animate().scaleX(focused ? 1.12f : 1f).scaleY(focused ? 1.12f : 1f)
-                        .setDuration(180).start();
+                        .setDuration(180)
+                            .setInterpolator(new DecelerateInterpolator(1.6f)).start();
             });
             thumb.setOnClickListener(view -> {
                 for (int b = 0; b < badges.size(); b++) {
@@ -1198,12 +1203,14 @@ class Overlays {
         mark(tile, badge, visible);
         tile.setOnFocusChangeListener((view, focused) -> {
             view.setForeground(focused ? tiles.sheen(PICK_H_DP) : null);
-            view.animate().translationZ(focused ? dp(14) : 0).setDuration(180).start();
+            view.animate().translationZ(focused ? dp(14) : 0).setDuration(180)
+                .setInterpolator(new DecelerateInterpolator(1.6f)).start();
             // Kachel und Haken gemeinsam vergroessern.
             frame.animate()
                     .scaleX(focused ? 1.1f : 1f)
                     .scaleY(focused ? 1.1f : 1f)
                     .setDuration(180)
+                    .setInterpolator(new DecelerateInterpolator(1.6f))
                     .start();
         });
         tile.setOnClickListener(view -> mark(tile, badge, toggle.toggle(pkg)));
@@ -1364,7 +1371,8 @@ class Overlays {
                     pill.setColor(has ? 0xF2FFFFFF : 0x33FFFFFF);
                     button.setTextColor(has ? 0xFF111114 : Color.WHITE);
                     view.animate().scaleX(has ? 1.08f : 1f).scaleY(has ? 1.08f : 1f)
-                            .setDuration(140).start();
+                            .setDuration(140)
+                                .setInterpolator(new DecelerateInterpolator(1.6f)).start();
                 });
                 button.setOnKeyListener(typed);
                 button.setOnClickListener(view -> {
@@ -1426,7 +1434,8 @@ class Overlays {
         layer.setClickable(true);
         if (!continuing) {
             layer.setAlpha(0f);
-            layer.animate().alpha(1f).setDuration(180).start();
+            layer.animate().alpha(1f).setDuration(180)
+                .setInterpolator(new DecelerateInterpolator(1.6f)).start();
         }
         root.addView(layer, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));

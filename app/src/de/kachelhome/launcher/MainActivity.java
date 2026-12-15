@@ -1080,8 +1080,10 @@ public class MainActivity extends Activity {
                     .scaleY(focused ? 1.38f : 1f)
                     .translationZ(focused ? dp(12) : 0)
                     .setDuration(180)
+                    .setInterpolator(new DecelerateInterpolator(1.6f))
                     .start();
-            time.animate().alpha(focused ? 0f : 1f).setDuration(180).start();
+            time.animate().alpha(focused ? 0f : 1f).setDuration(180)
+                .setInterpolator(new DecelerateInterpolator(1.6f)).start();
         });
         return box;
     }
@@ -1384,6 +1386,7 @@ public class MainActivity extends Activity {
                     .alpha(focused ? 1f : 0f)
                     .translationY(focused ? dp(3) : 0)
                     .setDuration(220)
+                    .setInterpolator(new DecelerateInterpolator(1.6f))
                     .start();
         });
         // Kurzes Eindruecken beim Betaetigen.
