@@ -19,11 +19,11 @@
     "package": "de.kachelhome.launcher",
     "name": "Orbit Launcher",
     "description": "Der Orbit Launcher. Das Update ersetzt die installierte Version.",
-    "versionName": "1.4",
-    "versionCode": 104,
+    "versionName": "1.5",
+    "versionCode": 105,
     "size": 2459020,
-    "sha256": "5b1ae717e7a98d14528354ca6f278b0296d2e075ef5e842c5895ad2bfbd25939",
-    "apk": "apks/orbit-1.4.apk",
+    "sha256": "550f0bdbbcf726b908d6b6e320985ba698da34fccd10659f1617759892dea370",
+    "apk": "apks/orbit-1.5.apk",
     "banner": "banners/orbit.png"
   }
 }

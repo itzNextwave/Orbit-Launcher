@@ -199,7 +199,7 @@ public class MainActivity extends Activity {
         wifiParams.setMargins(0, dp(30), dp(SIDE_DP + 6), 0);
         home.addView(wifi, wifiParams);
         batteryIcon = new RemoteBatteryIcon(this);
-        batteryIcon.setVisibility(View.GONE); // erst sichtbar, wenn Android einen Stand meldet
+        batteryIcon.setPercent(-1); // immer sichtbar; "?" solange Android keinen Stand meldet
         FrameLayout.LayoutParams batteryParams = new FrameLayout.LayoutParams(
                 dp(20), dp(32), Gravity.TOP | Gravity.END);
         batteryParams.setMargins(0, dp(38), dp(SIDE_DP + 6 + 48 + 2), 0);
@@ -324,7 +324,6 @@ public class MainActivity extends Activity {
     private void refreshRemoteBattery() {
         int percent = RemoteBattery.read();
         batteryIcon.setPercent(percent);
-        batteryIcon.setVisibility(percent >= 0 ? View.VISIBLE : View.GONE);
     }
 
     private void openWifiSettings() {

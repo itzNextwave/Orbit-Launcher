@@ -27,7 +27,8 @@ final class RemoteBatteryIcon extends View {
     void setPercent(int percent) {
         if (this.percent != percent) {
             this.percent = percent;
-            setContentDescription(percent < 0 ? null
+            setContentDescription(percent < 0
+                    ? L.t("Fernbedienung, Akkustand unbekannt", "Remote, battery level unknown")
                     : L.t("Fernbedienung ", "Remote ") + percent + " %");
             invalidate();
         }
@@ -71,6 +72,15 @@ final class RemoteBatteryIcon extends View {
         paint.setColor(ring);
         canvas.drawCircle(10f * u, ringY, 2.7f * u, paint);
         paint.setStyle(Paint.Style.FILL);
+        if (percent < 0) {
+            // Stand unbekannt: leere Huelle mit Fragezeichen statt der Taste.
+            paint.setColor(Color.WHITE);
+            paint.setTextAlign(Paint.Align.CENTER);
+            paint.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+            paint.setTextSize(11f * u);
+            canvas.drawText("?", 10f * u, 24f * u, paint);
+            return;
+        }
         paint.setColor(dot);
         canvas.drawCircle(10f * u, dotY, 1.3f * u, paint);
     }
