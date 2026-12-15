@@ -27,6 +27,7 @@ Ausschalten geht jederzeit direkt in Orbit.
 - „Wer schaut?“-Auswahl nach dem Ausschalten des Fernsehers
 - 15 Hintergründe, 10 Profilbilder, WLAN-Anzeige, Menütöne, Deutsch und Englisch
 - **Orbit Store**: lädt Apps und Updates aus diesem Repository (`store/`)
+- **Update-Knopf** in den Orbit-Einstellungen (über „Home-Taste“): öffnet den Store beim Orbit-Update
 - **Snake**: ein kleines Spiel ohne Berechtigungen (`de.kachelhome.snake`)
 
 ## Berechtigungen und Sicherheit

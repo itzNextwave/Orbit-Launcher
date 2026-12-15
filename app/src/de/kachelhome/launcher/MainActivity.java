@@ -608,6 +608,7 @@ public class MainActivity extends Activity {
                 R.drawable.ic_orbit, () -> showOrbitMenu(0)));
         items.add(Overlays.Item.row(L.t("Android-Einstellungen", "Android settings"),
                 R.drawable.ic_settings, () -> startActivity(new Intent(Settings.ACTION_SETTINGS))));
+        items.add(Overlays.Item.row(L.t("Abmelden", "Sign out"), R.drawable.ic_logout, this::signOut));
         overlays.sidebar(profiles.name(profiles.current()), () -> showProfiles(-1), items,
                 selected, () -> profile.requestFocus());
     }
@@ -619,6 +620,12 @@ public class MainActivity extends Activity {
     private void signOut() {
         unlocked = -1;
         showChooser(profiles.hasPin(profiles.current()));
+    }
+
+    /** Update-Knopf in den Orbit-Einstellungen: der Store, mit Orbits eigenem Update vorn. */
+    private void openOrbitUpdate() {
+        startActivity(new Intent(this, StoreActivity.class)
+                .putExtra(StoreActivity.EXTRA_UPDATE, true));
     }
 
     /** Der Store ist Teil von Orbit und zeigt Updates zuerst. */
@@ -643,10 +650,10 @@ public class MainActivity extends Activity {
                 this::showPicker));
         items.add(Overlays.Item.row(L.t("Sprache", "Language"), R.drawable.ic_globe,
                 () -> showLanguageMenu(L.english ? 1 : 0)).value(L.english ? "English" : "Deutsch"));
-        items.add(Overlays.Item.row(L.t("Abmelden", "Sign out"), R.drawable.ic_logout,
-                this::signOut));
         items.add(Overlays.Item.section(L.t("Alle Profile", "All profiles")
                 + "  ·  Orbit " + versionName()));
+        items.add(Overlays.Item.row(L.t("Update", "Update"), R.drawable.ic_download,
+                this::openOrbitUpdate));
         items.add(Overlays.Item.row(L.t("Home-Taste", "Home key"), R.drawable.ic_home,
                 () -> showHomeKeyMenu(homeKeyOn())).value(onOff(homeKeyOn())));
         items.add(Overlays.Item.row(L.t("Wer schaut?", "Who's watching?"), R.drawable.ic_profile,

@@ -18,6 +18,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewOutlineProvider;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -35,6 +36,9 @@ public class StoreActivity extends Activity {
 
     private static final int GROUND = 0xFF141418;
     private static final int GREEN = 0xFF30D158;
+
+    /** Mit true gestartet: der Store zeigt zuerst auf Orbits eigenes Update. */
+    static final String EXTRA_UPDATE = "update";
 
     private enum Kind { UPDATE, INSTALL, OPEN, CURRENT }
 
@@ -73,20 +77,24 @@ public class StoreActivity extends Activity {
     }
 
     private void buildLayout() {
+        FrameLayout frame = new FrameLayout(this);
+        frame.setBackgroundColor(GROUND);
+        addBackdrop(frame);
+
+        // Wie in Orbits Menues: eine schmale, mittige Spalte mit kleiner Schrift.
         LinearLayout column = new LinearLayout(this);
         column.setOrientation(LinearLayout.VERTICAL);
-        column.setBackgroundColor(GROUND);
-        column.setPadding(dp(56), dp(34), dp(56), 0);
+        column.setPadding(0, dp(30), 0, 0);
 
-        TextView title = text("Orbit Store", 30, Color.WHITE, 700);
+        TextView title = text("Orbit Store", 24, Color.WHITE, 700);
         column.addView(title);
-        subtitle = text(german ? "Lädt …" : "Loading …", 15, 0xB3FFFFFF, 400);
-        subtitle.setPadding(0, dp(6), 0, dp(14));
+        subtitle = text(german ? "Lädt …" : "Loading …", 13, 0xB3FFFFFF, 400);
+        subtitle.setPadding(0, dp(4), 0, dp(12));
         column.addView(subtitle);
 
         scroll = new ScrollView(this);
         scroll.setClipToPadding(false);
-        scroll.setPadding(0, dp(4), 0, dp(28));
+        scroll.setPadding(0, dp(2), 0, dp(24));
         scroll.setVerticalScrollBarEnabled(false);
         list = new LinearLayout(this);
         list.setOrientation(LinearLayout.VERTICAL);
@@ -94,7 +102,23 @@ public class StoreActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         column.addView(scroll, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
-        setContentView(column);
+        int width = Math.min(dp(620), getResources().getDisplayMetrics().widthPixels - dp(48));
+        frame.addView(column, new FrameLayout.LayoutParams(
+                width, ViewGroup.LayoutParams.MATCH_PARENT, Gravity.CENTER_HORIZONTAL));
+        setContentView(frame);
+    }
+
+    /** Hintergrund wie in Orbit: der gewaehlte Hintergrund, stark abgedunkelt. */
+    private void addBackdrop(FrameLayout frame) {
+        if (Glass.backdrop() == 0) {
+            return;
+        }
+        ImageView backdrop = new ImageView(this);
+        backdrop.setImageResource(Glass.backdrop());
+        backdrop.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        backdrop.setColorFilter(0xB8000000);
+        frame.addView(backdrop, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
     }
 
     @Override
@@ -134,8 +158,8 @@ public class StoreActivity extends Activity {
                 + e.getMessage() + ")");
         subtitle.setTextColor(0xFFFF453A);
         list.removeAllViews();
-        TextView retry = text(german ? "Erneut versuchen" : "Try again", 18, Color.WHITE, 600);
-        retry.setPadding(dp(24), dp(14), dp(24), dp(14));
+        TextView retry = text(german ? "Erneut versuchen" : "Try again", 14, Color.WHITE, 600);
+        retry.setPadding(dp(18), dp(10), dp(18), dp(10));
         pill(retry, 0x33FFFFFF);
         retry.setFocusable(true);
         retry.setClickable(true);
@@ -171,8 +195,18 @@ public class StoreActivity extends Activity {
                 ? (german ? updates + (updates == 1 ? " Update verfügbar" : " Updates verfügbar")
                 : updates + (updates == 1 ? " update available" : " updates available"))
                 : (german ? "Alles aktuell. Neue Apps findest du hier." : "Everything is up to date."));
-        if (!rows.isEmpty()) {
-            rows.get(0).view.requestFocus();
+        Row target = rows.isEmpty() ? null : rows.get(0);
+        if (getIntent().getBooleanExtra(EXTRA_UPDATE, false)) {
+            // Vom Update-Knopf in Orbit: gleich auf Orbits eigenes Update zeigen, falls es eins gibt.
+            for (Row row : rows) {
+                if (row.app.pkg.equals(getPackageName()) && kind(row.app) == Kind.UPDATE) {
+                    target = row;
+                    break;
+                }
+            }
+        }
+        if (target != null) {
+            target.view.requestFocus();
         }
     }
 
@@ -194,13 +228,13 @@ public class StoreActivity extends Activity {
         LinearLayout view = new LinearLayout(this);
         view.setOrientation(LinearLayout.HORIZONTAL);
         view.setGravity(Gravity.CENTER_VERTICAL);
-        view.setPadding(dp(14), dp(12), dp(22), dp(12));
+        view.setPadding(dp(10), dp(10), dp(16), dp(10));
         view.setFocusable(true);
         view.setClickable(true);
         view.setDefaultFocusHighlightEnabled(false);
         LinearLayout.LayoutParams at = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        at.setMargins(0, 0, 0, dp(10));
+        at.setMargins(0, 0, 0, dp(8));
         view.setLayoutParams(at);
 
         row.banner = new ImageView(this);
@@ -210,36 +244,35 @@ public class StoreActivity extends Activity {
         row.banner.setOutlineProvider(new ViewOutlineProvider() {
             @Override
             public void getOutline(View v, Outline outline) {
-                outline.setRoundRect(0, 0, v.getWidth(), v.getHeight(), dp(10));
+                outline.setRoundRect(0, 0, v.getWidth(), v.getHeight(), dp(8));
             }
         });
-        view.addView(row.banner, new LinearLayout.LayoutParams(dp(160), dp(90)));
+        view.addView(row.banner, new LinearLayout.LayoutParams(dp(128), dp(72)));
 
         LinearLayout info = new LinearLayout(this);
         info.setOrientation(LinearLayout.VERTICAL);
-        info.setPadding(dp(18), 0, dp(12), 0);
-        row.name = text(app.name, 20, Color.WHITE, 700);
-        TextView description = text(app.description, 14, 0xCCFFFFFF, 400);
+        info.setPadding(dp(14), 0, dp(10), 0);
+        row.name = text(app.name, 17, Color.WHITE, 700);
+        TextView description = text(app.description, 12, 0xCCFFFFFF, 400);
         description.setMaxLines(2);
-        description.setPadding(0, dp(3), 0, 0);
-        row.detail = text("", 13, 0x99FFFFFF, 600);
-        row.detail.setPadding(0, dp(6), 0, 0);
+        description.setPadding(0, dp(2), 0, 0);
+        row.detail = text("", 11, 0x99FFFFFF, 600);
+        row.detail.setPadding(0, dp(4), 0, 0);
         info.addView(row.name);
         info.addView(description);
         info.addView(row.detail);
         view.addView(info, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
-        row.status = text("", 16, Color.WHITE, 700);
+        row.status = text("", 13, Color.WHITE, 700);
         row.status.setGravity(Gravity.CENTER);
-        row.status.setPadding(dp(20), dp(10), dp(20), dp(10));
+        row.status.setPadding(dp(16), dp(8), dp(16), dp(8));
         view.addView(row.status, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         row.view = view;
         view.setTag(description);
         view.setOnFocusChangeListener((v, has) -> {
-            restyle(row, has);
-            v.animate().scaleX(has ? 1.015f : 1f).scaleY(has ? 1.015f : 1f).setDuration(140).start();
+            restyle(row, has); // kein Vergroessern: der Scroll-Bereich wuerde die Zeile abschneiden
         });
         view.setOnClickListener(v -> act(row));
         update(row);
@@ -292,7 +325,7 @@ public class StoreActivity extends Activity {
 
     private void restyle(Row row, boolean focused) {
         GradientDrawable ground = new GradientDrawable();
-        ground.setCornerRadius(dp(18));
+        ground.setCornerRadius(dp(16));
         ground.setColor(focused ? 0xF2FFFFFF : 0x1FFFFFFF);
         row.view.setBackground(ground);
         row.name.setTextColor(focused ? 0xFF111114 : Color.WHITE);

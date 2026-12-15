@@ -61,6 +61,7 @@ class Overlays {
     private Runnable onClose;
     private Runnable parent; // wohin die Zurueck-Taste fuehrt
     private LinearLayout panel; // das offene Seitenmenue
+    private LinearLayout list;  // dessen scrollbarer Inhalt (ohne Kopfzeile)
     /** Geschlossene Ebenen, die im naechsten Durchlauf ausgeblendet werden. */
     private final List<FrameLayout> leaving = new ArrayList<>();
     private boolean continuing; // ein Seitenmenue folgt direkt auf ein anderes
@@ -393,6 +394,19 @@ class Overlays {
         panel.addView(header);
         this.panel = panel;
 
+        // Die Kopfzeile bleibt stehen, die Eintraege darunter lassen sich scrollen.
+        ScrollView body = new ScrollView(context);
+        body.setVerticalScrollBarEnabled(false);
+        body.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        LinearLayout list = new LinearLayout(context);
+        list.setOrientation(LinearLayout.VERTICAL);
+        list.setPadding(0, 0, 0, dp(6));
+        body.addView(list, new ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        panel.addView(body, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        this.list = list;
+
         View first = null;
         int index = 0;
         boolean top = true;
@@ -402,7 +416,7 @@ class Overlays {
                 section.setSingleLine(true);
                 section.setEllipsize(android.text.TextUtils.TruncateAt.END);
                 section.setPadding(dp(14), dp(top ? 16 : 12), dp(14), dp(4));
-                panel.addView(section);
+                list.addView(section);
                 top = false;
                 continue;
             }
@@ -438,7 +452,7 @@ class Overlays {
                     ViewGroup.LayoutParams.MATCH_PARENT, dp(46));
             params.topMargin = dp(top ? 18 : 2);
             top = false;
-            panel.addView(row, params);
+            list.addView(row, params);
             if (index == selected) {
                 first = row;
             }
@@ -451,8 +465,13 @@ class Overlays {
         layer.addView(panel, panelParams);
         if (stay) {
             // Untermenue: die Flaeche bleibt stehen, nur der Inhalt gleitet herein.
-            for (int i = 0; i < panel.getChildCount(); i++) {
-                View child = panel.getChildAt(i);
+            List<View> kids = new ArrayList<>();
+            kids.add(header);
+            for (int i = 0; i < list.getChildCount(); i++) {
+                kids.add(list.getChildAt(i));
+            }
+            for (int i = 0; i < kids.size(); i++) {
+                View child = kids.get(i);
                 child.setAlpha(0f);
                 child.setTranslationX(dp(18));
                 child.animate().alpha(1f).translationX(0).setStartDelay(i * 16L)
@@ -474,7 +493,7 @@ class Overlays {
         TextView note = text(value, 13, 0xB3FFFFFF, false);
         note.setPadding(dp(14), dp(14), dp(14), 0);
         note.setLineSpacing(dp(2), 1f);
-        panel.addView(note);
+        (list != null ? list : panel).addView(note);
     }
 
     /** Nach rechts verlaesst man das Seitenmenue, nach links geht es eine Ebene hoeher. */
@@ -965,6 +984,19 @@ class Overlays {
         hint.setPadding(0, dp(4), 0, dp(10));
         column.addView(hint);
 
+        // Auf kleinen Bildschirmen scrollt die Auswahl, statt unten abgeschnitten zu werden.
+        Capped body = new Capped(context,
+                context.getResources().getDisplayMetrics().heightPixels - dp(140));
+        body.setVerticalScrollBarEnabled(false);
+        body.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        body.setClipToPadding(false);
+        body.setPadding(dp(16), dp(8), dp(16), dp(8));
+        LinearLayout rowsBox = new LinearLayout(context);
+        rowsBox.setOrientation(LinearLayout.VERTICAL);
+        rowsBox.setClipChildren(false);
+        body.addView(rowsBox);
+        column.addView(body);
+
         List<View> badges = new ArrayList<>();
         LinearLayout line = null;
         View selected = null;
@@ -974,7 +1006,7 @@ class Overlays {
                 line.setClipChildren(false);
                 line.setClipToPadding(false);
                 line.setPadding(0, dp(8), 0, dp(4));
-                column.addView(line);
+                rowsBox.addView(line);
             }
             int index = i;
 
@@ -1379,6 +1411,23 @@ class Overlays {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         open = layer;
         return layer;
+    }
+
+    /** ScrollView mit hoechstens der angegebenen Hoehe. */
+    private static final class Capped extends ScrollView {
+        private final int max;
+
+        Capped(Context context, int max) {
+            super(context);
+            this.max = Math.max(max, 1);
+        }
+
+        @Override
+        protected void onMeasure(int widthSpec, int heightSpec) {
+            int size = MeasureSpec.getSize(heightSpec);
+            int cap = size > 0 ? Math.min(size, max) : max;
+            super.onMeasure(widthSpec, MeasureSpec.makeMeasureSpec(cap, MeasureSpec.AT_MOST));
+        }
     }
 
     private TextView text(CharSequence value, int size, int color, boolean medium) {
