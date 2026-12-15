@@ -612,6 +612,15 @@ public class MainActivity extends Activity {
                 selected, () -> profile.requestFocus());
     }
 
+    /**
+     * Abmelden: die Freigabe des Profils verfaellt und die Profilauswahl fuellt den Bildschirm.
+     * Hat das Profil eine PIN, fuehrt Zurueck nicht daran vorbei; ohne PIN bleibt man im Profil.
+     */
+    private void signOut() {
+        unlocked = -1;
+        showChooser(profiles.hasPin(profiles.current()));
+    }
+
     /** Der Store ist Teil von Orbit und zeigt Updates zuerst. */
     private void openOrbitStore() {
         startActivity(new Intent(this, StoreActivity.class));
@@ -634,6 +643,8 @@ public class MainActivity extends Activity {
                 this::showPicker));
         items.add(Overlays.Item.row(L.t("Sprache", "Language"), R.drawable.ic_globe,
                 () -> showLanguageMenu(L.english ? 1 : 0)).value(L.english ? "English" : "Deutsch"));
+        items.add(Overlays.Item.row(L.t("Abmelden", "Sign out"), R.drawable.ic_logout,
+                this::signOut));
         items.add(Overlays.Item.section(L.t("Alle Profile", "All profiles")
                 + "  ·  Orbit " + versionName()));
         items.add(Overlays.Item.row(L.t("Home-Taste", "Home key"), R.drawable.ic_home,
@@ -641,14 +652,14 @@ public class MainActivity extends Activity {
         items.add(Overlays.Item.row(L.t("Wer schaut?", "Who's watching?"), R.drawable.ic_profile,
                 () -> {
                     profiles.setAskOnWake(!ask);
-                    showOrbitMenu(5);
+                    showOrbitMenu(6);
                 }).toggle(ask));
         boolean sound = profiles.sounds();
         items.add(Overlays.Item.row(L.t("Menütöne", "Menu sounds"), R.drawable.ic_sound,
                 () -> {
                     profiles.setSounds(!sound);
                     sounds.enabled = !sound;
-                    showOrbitMenu(6);
+                    showOrbitMenu(7);
                 }).toggle(sound));
         overlays.sidebar(L.t("Orbit-Einstellungen", "Orbit settings"), null, items, selected,
                 () -> profile.requestFocus());
@@ -694,7 +705,7 @@ public class MainActivity extends Activity {
                         + "konkurrieren beide Dienste.",
                 "If Projectivy still handles the Home key, turn off its option to override the "
                         + "current launcher, otherwise both services compete."));
-        overlays.onBack(() -> showOrbitMenu(4));
+        overlays.onBack(() -> showOrbitMenu(5));
     }
 
     private void openAccessibilitySettings() {

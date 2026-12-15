@@ -23,6 +23,7 @@ Ausschalten geht jederzeit direkt in Orbit.
 ## Was drin ist
 
 - Profile mit eigener App-Auswahl, Reihenfolge, Hintergrund, Sprache und optionaler 4-stelliger PIN
+- **Abmelden** (Orbit-Einstellungen): öffnet die Vollbild-Profilauswahl, bei Profilen mit PIN ohne Umweg am Sperrbildschirm vorbei
 - „Wer schaut?“-Auswahl nach dem Ausschalten des Fernsehers
 - 15 Hintergründe, 10 Profilbilder, WLAN-Anzeige, Menütöne, Deutsch und Englisch
 - **Orbit Store**: lädt Apps und Updates aus diesem Repository (`store/`)
