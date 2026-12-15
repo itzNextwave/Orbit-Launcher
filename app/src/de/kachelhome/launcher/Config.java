@@ -4,7 +4,7 @@ package de.kachelhome.launcher;
 final class Config {
 
     /** Ordner mit catalog.json, apks/ und banners/ im Repository. */
-    static final String BASE = "https://raw.githubusercontent.com/itznextwave/Orbit-Launcher/main/store/";
+    static final String BASE = "https://raw.githubusercontent.com/itzNextwave/Orbit-Launcher/main/store/";
 
     /** Nur diese Pakete darf der Store installieren. */
     static final String PACKAGE_PREFIX = "de.kachelhome.";
