@@ -204,7 +204,7 @@ public class MainActivity extends Activity {
         pill.setStroke(dp(1), 0x33FFFFFF);
         statusPill.setBackground(pill);
         FrameLayout.LayoutParams pillParams = new FrameLayout.LayoutParams(
-                dp(144), dp(64), Gravity.TOP | Gravity.END);
+                dp(132), dp(64), Gravity.TOP | Gravity.END);
         pillParams.setMargins(0, dp(22), dp(SIDE_DP + 6 - 14), 0);
         home.addView(statusPill, pillParams);
         wifi = createWifi();
