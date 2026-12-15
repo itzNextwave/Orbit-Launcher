@@ -107,7 +107,7 @@ public class MainActivity extends Activity {
     private FrameLayout root;
     private View wifi;                     // WLAN oben rechts
     private WifiIcon wifiIcon;
-    private StorageIcon storageIcon;       // Speicher als SD-Karte, ganz links in der Gruppe
+    private StorageIcon storageIcon;       // Speicher als SD-Karte, ganz rechts in der Gruppe
     private RemoteBatteryIcon batteryIcon;   // Akku der Fernbedienung, links vom WLAN
     private final android.os.Handler batteryHandler = new android.os.Handler(
             android.os.Looper.getMainLooper());
@@ -197,19 +197,19 @@ public class MainActivity extends Activity {
         wifi = createWifi();
         FrameLayout.LayoutParams wifiParams = new FrameLayout.LayoutParams(
                 dp(48), dp(48), Gravity.TOP | Gravity.END);
-        wifiParams.setMargins(0, dp(30), dp(SIDE_DP + 6), 0);
+        wifiParams.setMargins(0, dp(30), dp(SIDE_DP + 6 + 33), 0); // Platz fuer die SD-Karte rechts
         home.addView(wifi, wifiParams);
         batteryIcon = new RemoteBatteryIcon(this);
         batteryIcon.setPercent(-1); // immer sichtbar; "?" solange Android keinen Stand meldet
-        // Von rechts nach links: WLAN, Fernbedienung, Speicher; alle auf einer Mittellinie.
+        // Von rechts nach links: Speicher, WLAN, Fernbedienung; alle auf einer Mittellinie.
         FrameLayout.LayoutParams batteryParams = new FrameLayout.LayoutParams(
                 dp(23), dp(36), Gravity.TOP | Gravity.END);
-        batteryParams.setMargins(0, dp(36), dp(SIDE_DP + 6 + 52), 0);
+        batteryParams.setMargins(0, dp(36), dp(SIDE_DP + 6 + 33 + 52), 0);
         home.addView(batteryIcon, batteryParams);
         storageIcon = new StorageIcon(this);
         FrameLayout.LayoutParams storageParams = new FrameLayout.LayoutParams(
                 dp(27), dp(36), Gravity.TOP | Gravity.END);
-        storageParams.setMargins(0, dp(36), dp(SIDE_DP + 6 + 52 + 23 + 16), 0);
+        storageParams.setMargins(0, dp(36), dp(SIDE_DP + 6), 0);
         home.addView(storageIcon, storageParams);
         refreshStorage();
         root.addView(home);
