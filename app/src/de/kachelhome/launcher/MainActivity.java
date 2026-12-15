@@ -198,6 +198,7 @@ public class MainActivity extends Activity {
         Glass profilePill = new Glass(this, 32, 0xA6101114);
         profilePill.setGravity(Gravity.CENTER_VERTICAL);
         profilePill.setClipChildren(false);
+        profilePill.setClipToPadding(false);
         profilePill.setPadding(dp(8), dp(8), dp(22), dp(8));
         profilePill.addView(createProfileRow());
         profileRow = profilePill;
@@ -1074,6 +1075,7 @@ public class MainActivity extends Activity {
         LinearLayout box = new LinearLayout(this);
         box.setGravity(Gravity.CENTER_VERTICAL);
         box.setClipChildren(false);
+        box.setClipToPadding(false);
         box.addView(profile, new LinearLayout.LayoutParams(dp(48), dp(48)));
 
         TextClock time = new TextClock(this);
