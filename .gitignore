@@ -1,0 +1,10 @@
+# Werkzeuge (JDK, Android-Build-Tools, android.jar) und Schluessel gehoeren nicht ins Repository.
+tools/
+*.keystore
+*.jks
+# Build-Ergebnisse
+build/
+build-snake/
+build-setup/
+store-out/
+.DS_Store

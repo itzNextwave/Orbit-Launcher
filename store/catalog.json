@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "apps": [
+    {
+      "id": "orbit",
+      "package": "de.kachelhome.launcher",
+      "name": "Orbit Launcher",
+      "description": "Der Orbit Launcher mit eingebautem Store. Ein Update ersetzt die installierte Version.",
+      "versionName": "1.1",
+      "versionCode": 101,
+      "size": 2450756,
+      "sha256": "ca85029fa17daf3bffe79cccf5df4d09ac809d8d4477665dc226fb68f799b832",
+      "apk": "apks/orbit-1.1.apk",
+      "banner": "banners/orbit.png"
+    },
+    {
+      "id": "snake",
+      "package": "de.kachelhome.snake",
+      "name": "Snake",
+      "description": "Ein einfaches Snake für die Fernbedienung. Ohne Berechtigungen.",
+      "versionName": "1.0",
+      "versionCode": 1,
+      "size": 21053,
+      "sha256": "161cfdba27448da4de2661f8c08fad7950b735a5d610481b2a375021fd92e289",
+      "apk": "apks/snake-1.0.apk",
+      "banner": "banners/snake.png"
+    }
+  ]
+}

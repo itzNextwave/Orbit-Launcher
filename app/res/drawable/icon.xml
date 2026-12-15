@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Erzeugt von design/MakeLogo.java. Eigene, flache Grafik. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#17171B" android:pathData="M24,0H84Q108,0 108,24V84Q108,108 84,108H24Q0,108 0,84V24Q0,0 24,0z" />
+    <path android:fillColor="#FFFFFF" android:fillType="evenOdd"
+        android:pathData="M54,28C39.64,28 28,39.64 28,54C28,68.36 39.64,80 54,80C68.36,80 80,68.36 80,54C80,51.41 79.62,48.92 78.92,46.56L78.92,46.56C76.82,49.40 73.55,51.33 69.82,51.61L69.82,51.61C69.94,52.39 70,53.19 70,54C70,62.84 62.84,70 54,70C45.16,70 38,62.84 38,54C38,45.16 45.16,38 54,38C54.81,38 55.61,38.06 56.39,38.18L56.39,38.18C56.67,34.45 58.60,31.18 61.44,29.08L61.44,29.08C59.08,28.38 56.59,28 54,28Z" />
+    <path android:fillColor="#FF7A1A" android:fillType="evenOdd"
+        android:pathData="M68.85,31.15C64.43,31.15 60.85,34.73 60.85,39.15C60.85,43.57 64.43,47.15 68.85,47.15C73.27,47.15 76.85,43.57 76.85,39.15C76.85,34.73 73.27,31.15 68.85,31.15Z" />
+</vector>

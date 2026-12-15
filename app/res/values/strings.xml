@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="service_description">Leitet die Home-Taste auf Orbit um. Langes Drücken öffnet Google TV, ebenso wenn Orbit nicht antwortet. Es werden keine Inhalte gelesen und nichts gespeichert.</string>
+</resources>

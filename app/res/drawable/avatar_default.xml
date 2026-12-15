@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Eigene Grafik: Standardbild mit Figur. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp" android:height="100dp"
+    android:viewportWidth="100" android:viewportHeight="100">
+    <path android:fillColor="#7C808C" android:pathData="M50,0a50,50 0,1 0,0.010 0z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M50,20a18,18 0,1 0,0.010 0z" />
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M50,61c-16,0 -28,9 -32,22c8,8 19,13 32,13s24,-5 32,-13c-4,-13 -16,-22 -32,-22z" />
+</vector>
