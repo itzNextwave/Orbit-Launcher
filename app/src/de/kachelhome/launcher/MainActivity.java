@@ -197,14 +197,14 @@ public class MainActivity extends Activity {
         wifi = createWifi();
         FrameLayout.LayoutParams wifiParams = new FrameLayout.LayoutParams(
                 dp(48), dp(48), Gravity.TOP | Gravity.END);
-        wifiParams.setMargins(0, dp(30), dp(SIDE_DP + 6 + 33), 0); // Platz fuer die SD-Karte rechts
+        wifiParams.setMargins(0, dp(30), dp(SIDE_DP + 6 + 68), 0); // links von Fernbedienung und SD-Karte
         home.addView(wifi, wifiParams);
         batteryIcon = new RemoteBatteryIcon(this);
         batteryIcon.setPercent(-1); // immer sichtbar; "?" solange Android keinen Stand meldet
-        // Von rechts nach links: Speicher, WLAN, Fernbedienung; alle auf einer Mittellinie.
+        // Von rechts nach links: Speicher, Fernbedienung, WLAN; alle auf einer Mittellinie.
         FrameLayout.LayoutParams batteryParams = new FrameLayout.LayoutParams(
                 dp(23), dp(36), Gravity.TOP | Gravity.END);
-        batteryParams.setMargins(0, dp(36), dp(SIDE_DP + 6 + 33 + 52), 0);
+        batteryParams.setMargins(0, dp(36), dp(SIDE_DP + 6 + 41), 0);
         home.addView(batteryIcon, batteryParams);
         storageIcon = new StorageIcon(this);
         FrameLayout.LayoutParams storageParams = new FrameLayout.LayoutParams(
