@@ -247,6 +247,19 @@ public class MainActivity extends Activity {
 
         setContentView(root);
 
+        // Die Profilflaeche schiebt sich beim Oeffnen des Menues nach links aus dem Bild und
+        // beim Schliessen wieder herein.
+        overlays.onOpenChanged(opened -> {
+            profileRow.animate().cancel();
+            if (opened) {
+                profileRow.animate().translationX(-dp(90)).setStartDelay(0).setDuration(220)
+                        .setInterpolator(new android.view.animation.DecelerateInterpolator()).start();
+            } else {
+                profileRow.animate().translationX(0).setStartDelay(120).setDuration(380)
+                        .setInterpolator(new android.view.animation.OvershootInterpolator(0.8f)).start();
+            }
+        });
+
         // Menuetoene: Weiterbewegen innerhalb eines offenen Menues.
         sounds = new Sounds(this);
         updater = new OrbitUpdater(this);
