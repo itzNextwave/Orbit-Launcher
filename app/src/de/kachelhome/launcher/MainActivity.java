@@ -193,16 +193,17 @@ public class MainActivity extends Activity {
         registerReceiver(packageRemoved, removed);
         overlays.setPicture(profiles.picture(profiles.current()));
         profile = createProfile();
-        profileRow = createProfileRow();
+        // Dauerhafte Glasflaechen im Stil der Menues: eine hinter Bild und Uhrzeit,
+        // eine hinter den drei Symbolen (vorab weichgezeichnet, zur Laufzeit kein Blur).
+        Glass profilePill = new Glass(this, 32, 0xA6101114);
+        profilePill.setGravity(Gravity.CENTER_VERTICAL);
+        profilePill.setClipChildren(false);
+        profilePill.setPadding(dp(8), dp(8), dp(22), dp(8));
+        profilePill.addView(createProfileRow());
+        profileRow = profilePill;
+        profileParams.setMargins(dp(SIDE_DP + 6 - 8), dp(22), 0, 0);
         home.addView(profileRow, profileParams);
-        // Abgerundete Glas-Kapsel nur um die drei Symbole (ohne echte Unschaerfe, spart Leistung).
-        statusPill = new View(this);
-        android.graphics.drawable.GradientDrawable pill = new android.graphics.drawable.GradientDrawable(
-                android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[]{0x33FFFFFF, 0x1AFFFFFF});
-        pill.setCornerRadius(dp(32));
-        pill.setStroke(dp(1), 0x33FFFFFF);
-        statusPill.setBackground(pill);
+        statusPill = new Glass(this, 32, 0xA6101114);
         FrameLayout.LayoutParams pillParams = new FrameLayout.LayoutParams(
                 dp(132), dp(64), Gravity.TOP | Gravity.END);
         pillParams.setMargins(0, dp(22), dp(SIDE_DP + 6 - 14), 0);
