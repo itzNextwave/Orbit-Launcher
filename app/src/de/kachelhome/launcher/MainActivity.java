@@ -107,6 +107,17 @@ public class MainActivity extends Activity {
     private FrameLayout root;
     private View wifi;                     // WLAN oben rechts
     private WifiIcon wifiIcon;
+    private RemoteBatteryIcon batteryIcon;   // Akku der Fernbedienung, links vom WLAN
+    private final android.os.Handler batteryHandler = new android.os.Handler(
+            android.os.Looper.getMainLooper());
+    private android.hardware.input.InputManager.InputDeviceListener batteryListener;
+    private final Runnable batteryTick = new Runnable() {
+        @Override
+        public void run() {
+            refreshRemoteBattery();
+            batteryHandler.postDelayed(this, 5 * 60 * 1000L); // der Stand aendert sich nur langsam
+        }
+    };
     private ConnectivityManager.NetworkCallback network;
     private boolean launching;             // App wird gerade geoeffnet
     private View launched;
@@ -187,6 +198,12 @@ public class MainActivity extends Activity {
                 dp(48), dp(48), Gravity.TOP | Gravity.END);
         wifiParams.setMargins(0, dp(30), dp(SIDE_DP + 6), 0);
         home.addView(wifi, wifiParams);
+        batteryIcon = new RemoteBatteryIcon(this);
+        batteryIcon.setVisibility(View.GONE); // erst sichtbar, wenn Android einen Stand meldet
+        FrameLayout.LayoutParams batteryParams = new FrameLayout.LayoutParams(
+                dp(20), dp(32), Gravity.TOP | Gravity.END);
+        batteryParams.setMargins(0, dp(38), dp(SIDE_DP + 6 + 48 + 2), 0);
+        home.addView(batteryIcon, batteryParams);
         root.addView(home);
 
         // Nach dem Ausschalten (und beim allerersten Start) fragen, wer schaut.
@@ -281,6 +298,33 @@ public class MainActivity extends Activity {
         });
         button.setOnClickListener(view -> openWifiSettings());
         return button;
+    }
+
+    /** Akku der Fernbedienung: beim Start, bei neuen Geraeten und danach alle paar Minuten. */
+    private void watchRemoteBattery() {
+        if (batteryListener == null) {
+            batteryListener = RemoteBattery.listener(() ->
+                    batteryHandler.postDelayed(this::refreshRemoteBattery, 2000));
+            getSystemService(android.hardware.input.InputManager.class)
+                    .registerInputDeviceListener(batteryListener, batteryHandler);
+        }
+        batteryHandler.removeCallbacks(batteryTick);
+        batteryTick.run();
+    }
+
+    private void stopWatchingRemoteBattery() {
+        batteryHandler.removeCallbacksAndMessages(null);
+        if (batteryListener != null) {
+            getSystemService(android.hardware.input.InputManager.class)
+                    .unregisterInputDeviceListener(batteryListener);
+            batteryListener = null;
+        }
+    }
+
+    private void refreshRemoteBattery() {
+        int percent = RemoteBattery.read();
+        batteryIcon.setPercent(percent);
+        batteryIcon.setVisibility(percent >= 0 ? View.VISIBLE : View.GONE);
     }
 
     private void openWifiSettings() {
@@ -1028,6 +1072,7 @@ public class MainActivity extends Activity {
         haze.setAlpha(t);
         profileRow.setAlpha(1 - t);
         wifi.setAlpha(1 - t);
+        batteryIcon.setAlpha(1 - t);
         for (int i = 1; i < rows.getChildCount(); i++) {
             rows.getChildAt(i).setAlpha(t);
         }
@@ -1071,6 +1116,7 @@ public class MainActivity extends Activity {
     protected void onStart() {
         super.onStart();
         watchNetwork();
+        watchRemoteBattery();
     }
 
     @Override
@@ -1097,6 +1143,7 @@ public class MainActivity extends Activity {
     protected void onStop() {
         super.onStop();
         stopWatchingNetwork();
+        stopWatchingRemoteBattery();
         endMove(false);
         overlays.close();
         restoreHome();
